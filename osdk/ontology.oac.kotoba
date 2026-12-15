@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-791
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.travelagencybookingcoordination.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-791")
+  (:iri-base "https://itonami.cloud/ns/travel-agency-booking-coordination#")
+
+  (class :travel-agency-booking-coordination/ItineraryBooking
+    (:extends [:kotoba/Resource])
+    (:implements [:travel-agency-booking-coordination/DomainGovernedArtifact])
+    (:primary-key :travel-agency-booking-coordination/entityId)
+    (:required [:travel-agency-booking-coordination/entityId :travel-agency-booking-coordination/bookingReference :travel-agency-booking-coordination/travelerCount :travel-agency-booking-coordination/estimatedCost :travel-agency-booking-coordination/departureDate :travel-agency-booking-coordination/isConfirmed])
+    (:invariant "No operation may bypass governor checks; scope-exclusion must reject visa/immigration, insurance/liability, refund/cancellation policy, and")
+    (:meaning "Enforces the three HARD governor checks (booking-verification, effect, scope-exclusion) on all proposed operations."))
+
+  (class :travel-agency-booking-coordination/BookingStatusRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:travel-agency-booking-coordination/DomainGovernedArtifact])
+    (:primary-key :travel-agency-booking-coordination/entityId)
+    (:required [:travel-agency-booking-coordination/entityId :travel-agency-booking-coordination/currentPhase :travel-agency-booking-coordination/statusTimestamp :travel-agency-booking-coordination/governorCheckPassed :travel-agency-booking-coordination/retryCount])
+    (:invariant "The allowlist contains exactly five proposal types; any operation outside the set is rejected before governor evaluation.")
+    (:meaning "Closed operation set limiting the actor to exactly five administrative coordination proposals."))
+
+  (class :travel-agency-booking-coordination/TravelSupplyCoordination
+    (:extends [:kotoba/Resource])
+    (:implements [:travel-agency-booking-coordination/DomainGovernedArtifact])
+    (:primary-key :travel-agency-booking-coordination/entityId)
+    (:required [:travel-agency-booking-coordination/entityId :travel-agency-booking-coordination/supplyType :travel-agency-booking-coordination/supplierCode :travel-agency-booking-coordination/capacityAvailable :travel-agency-booking-coordination/unitPrice :travel-agency-booking-coordination/isAvailable])
+    (:invariant "Ledger entries are immutable once written; no entry may be modified or deleted after append.")
+    (:meaning "Append-only journal ensuring every governance decision and coordination action is recorded before execution."))
+
+  (class :travel-agency-booking-coordination/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:travel-agency-booking-coordination/DomainGovernedArtifact])
+    (:primary-key :travel-agency-booking-coordination/entityId)
+    (:required [:travel-agency-booking-coordination/entityId :travel-agency-booking-coordination/actionType :travel-agency-booking-coordination/actorIdentity :travel-agency-booking-coordination/occurredAt :travel-agency-booking-coordination/governorVerdict :travel-agency-booking-coordination/isImmutable])
+    (:invariant "Operations targeting a phase must have that phase active; phase transitions are strictly sequential (0→1→2→3).")
+    (:meaning "Controls phase progression from 0 to 3, gating operations based on the current active phase."))
+
+  (class :travel-agency-booking-coordination/RolloutPhase
+    (:extends [:kotoba/Resource])
+    (:implements [:travel-agency-booking-coordination/DomainGovernedArtifact])
+    (:primary-key :travel-agency-booking-coordination/entityId)
+    (:required [:travel-agency-booking-coordination/entityId :travel-agency-booking-coordination/phaseNumber :travel-agency-booking-coordination/phaseLabel :travel-agency-booking-coordination/activatedAt :travel-agency-booking-coordination/isActive])
+    (:invariant "Reservations must not exceed capacityAvailable; a reservation is rejected if it would drive capacity below zero.")
+    (:meaning "Prevents over-reservation of travel supply resources during coordination."))
+
+  (class :travel-agency-booking-coordination/GovernorCheckResult
+    (:extends [:kotoba/Resource])
+    (:implements [:travel-agency-booking-coordination/DomainGovernedArtifact])
+    (:primary-key :travel-agency-booking-coordination/entityId)
+    (:required [:travel-agency-booking-coordination/entityId :travel-agency-booking-coordination/checkName :travel-agency-booking-coordination/passed :travel-agency-booking-coordination/checkedAt :travel-agency-booking-coordination/severity])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "Result of one of the three HARD governor checks: booking-verification, effect, or scope-exclusion."))
+
+  (relation :travel-agency-booking-coordination/hasBookingStatus
+    (:from :travel-agency-booking-coordination/ItineraryBooking)
+    (:to :travel-agency-booking-coordination/BookingStatusRecord)
+    (:foreign-key :travel-agency-booking-coordination/entityId))
+
+  (relation :travel-agency-booking-coordination/coordinatesSupply
+    (:from :travel-agency-booking-coordination/ItineraryBooking)
+    (:to :travel-agency-booking-coordination/TravelSupplyCoordination)
+    (:foreign-key :travel-agency-booking-coordination/entityId))
+
+  (relation :travel-agency-booking-coordination/loggedInLedger
+    (:from :travel-agency-booking-coordination/BookingStatusRecord)
+    (:to :travel-agency-booking-coordination/AuditLedgerEntry)
+    (:foreign-key :travel-agency-booking-coordination/entityId))
+
+  (relation :travel-agency-booking-coordination/governedByPhase
+    (:from :travel-agency-booking-coordination/BookingStatusRecord)
+    (:to :travel-agency-booking-coordination/RolloutPhase)
+    (:foreign-key :travel-agency-booking-coordination/entityId))
+
+  (relation :travel-agency-booking-coordination/verifiedByCheck
+    (:from :travel-agency-booking-coordination/BookingStatusRecord)
+    (:to :travel-agency-booking-coordination/GovernorCheckResult)
+    (:foreign-key :travel-agency-booking-coordination/entityId))
+
+  (action :travel-agency-booking-coordination/propose-itinerary-booking
+    (:target :travel-agency-booking-coordination/ItineraryBooking)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new itinerary booking proposal within the closed operation set. Subject to governor scope-exclusion check."))
+
+  (action :travel-agency-booking-coordination/update-booking-status
+    (:target :travel-agency-booking-coordination/BookingStatusRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transitions the booking status record to a new lifecycle phase. Requires booking-verification governor check."))
+
+  (action :travel-agency-booking-coordination/reserve-travel-supply
+    (:target :travel-agency-booking-coordination/TravelSupplyCoordination)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Reserves capacity for a travel supply resource linked to an active booking coordination."))
+
+  (action :travel-agency-booking-coordination/append-audit-entry
+    (:target :travel-agency-booking-coordination/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an immutable entry to the audit-first ledger recording a governance decision or coordination action."))
+
+  (action :travel-agency-booking-coordination/activate-rollout-phase
+    (:target :travel-agency-booking-coordination/RolloutPhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Activates the next rollout phase (0 through 3) for the booking coordination actor."))
+
+  (action :travel-agency-booking-coordination/run-governor-check
+    (:target :travel-agency-booking-coordination/GovernorCheckResult)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Executes one of the three HARD governor checks against a booking status record."))
+
+)

@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-791-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic791",
+  "ontologySha256": "51acbe29ed2cd62ba2725af9cd507a27e81614df12401a079863a26283d04a16",
+  "ontologyMetadataSha256": "afa9044d2d4ff70e90664725eb35583b468858a10691e5ec05bc415cac038f76",
+  "sdkTreeSha256": "9a5458a92127178d9bf6cd03ea2a555d42e1e8d47c6da4d4286ac20584233d21",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "df7a47fd9f23a506e61fc57e99b79748547f7be070a1cdeb8ac67a31535a682d"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "bb97668e5e74bf48ad9b2623800c794cb797891c149dd7f9ea317bf7a0484887"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "3b6de82c5cab73f9b328c3b1bc8633ef563593aebe7edce51b85ccde594f5353"
+    },
+    {
+      "path": "sdk/ontology/actions/activateRolloutPhase.ts",
+      "sha256": "c7d920a1e4db2c7a8dacd99ebe23423f64d4c6a42b2849d1996d2d0006091168"
+    },
+    {
+      "path": "sdk/ontology/actions/appendAuditEntry.ts",
+      "sha256": "c86aac479c3c693d6127cdea4f5abd9be9476147f5a602dbe05d28ec8a3e87f5"
+    },
+    {
+      "path": "sdk/ontology/actions/proposeItineraryBooking.ts",
+      "sha256": "188737f0491c6b46aed3099dc7020b9fa57d6bb0f4b2cb64b53c211fef7475a5"
+    },
+    {
+      "path": "sdk/ontology/actions/reserveTravelSupply.ts",
+      "sha256": "6b1849be35ef4caefe4ade54f589b32b9bc8a7123003ac02acb54e60db190f6f"
+    },
+    {
+      "path": "sdk/ontology/actions/runGovernorCheck.ts",
+      "sha256": "f261ffece567f6bd8363c038862e719582832aea65a2fc6b7c9dacb43feece54"
+    },
+    {
+      "path": "sdk/ontology/actions/updateBookingStatus.ts",
+      "sha256": "c7eba77dac35d3db0c9c9318f202ed2176348174f4ea2713a7a451239c78a751"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "7752b771080ebdced5dd0123e0de284c8df975d53cbc6ac5d78ae05b7dd992df"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "a611c7c14c47c37b859341943d3fd01fef65455112fb06a5d348427dcf936a65"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditLedgerEntry.ts",
+      "sha256": "d1465537788987b746e86a8c6eafdc44ef31ecdca8e72a9022488859289a59c6"
+    },
+    {
+      "path": "sdk/ontology/objects/BookingStatusRecord.ts",
+      "sha256": "5e15fb92c2ad43e9bb3f78b85a4c3d8de368e0b1ea0e5c111b55d3b1c76d2bc5"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernorCheckResult.ts",
+      "sha256": "3c6372dc47ab638013d4b91ee857e798d7f935ce441542cfb9805841555734d5"
+    },
+    {
+      "path": "sdk/ontology/objects/ItineraryBooking.ts",
+      "sha256": "4d796a05b09c3892f8df858c62bbaa84514694493b7a6cfffe6826c6fda22b80"
+    },
+    {
+      "path": "sdk/ontology/objects/RolloutPhase.ts",
+      "sha256": "de0438339e31d83a5f4f8f59eb14a4a584fa7a7c50f72d6441e22f512b3ceda8"
+    },
+    {
+      "path": "sdk/ontology/objects/TravelSupplyCoordination.ts",
+      "sha256": "b64d4eed3804f2ca07228f63b31190fad607143790fc185db9ce2421b49a4448"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

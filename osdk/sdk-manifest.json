@@ -1,46 +1,34 @@
 {
   "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-791-v1",
   "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic791",
-  "ontologySha256": "5ba6a5755f12882c16f6a634d3e445d5de908f16edc051613856025fe92a2a61",
-  "ontologyMetadataSha256": "da11b61a5875cd938a75a2cae2af3d417dbd36b0747796890ec5b2d8e1e3639c",
-  "sdkTreeSha256": "f2460832507358408f1e8114fb737f0a055126222f89f2d958c7d01a47d8987f",
-  "fileCount": 20,
+  "ontologySha256": "8f875831a15ccc5798dab7b3a6e77c76932abf66b3cf1a33e861b9a847f34ba0",
+  "ontologyMetadataSha256": "14243df300b8bc72cdbed71cc63c41278deda53b4ea7f449b4a7e20a510c1432",
+  "sdkTreeSha256": "3e05d5e6eb74fb15874ff71cc874a065a6643ea00eef8348c837c89b05093bdd",
+  "fileCount": 17,
   "files": [
     {
       "path": "sdk/OntologyMetadata.ts",
-      "sha256": "df7a47fd9f23a506e61fc57e99b79748547f7be070a1cdeb8ac67a31535a682d"
+      "sha256": "959bb8bcbd972366b914d573c9bbd391eef4e8ea4ddb780f0d235223d212cdb6"
     },
     {
       "path": "sdk/index.ts",
-      "sha256": "bb97668e5e74bf48ad9b2623800c794cb797891c149dd7f9ea317bf7a0484887"
+      "sha256": "098175b55133f5dcf169e9b9511e6dbb86ce21be5a421a09c0e97995f7fe80e8"
     },
     {
       "path": "sdk/ontology/actions.ts",
-      "sha256": "3b6de82c5cab73f9b328c3b1bc8633ef563593aebe7edce51b85ccde594f5353"
+      "sha256": "086a4b07bcb80a462cb8cf34ac93f890d7179780e6a469707329754b1a516aef"
     },
     {
-      "path": "sdk/ontology/actions/activateRolloutPhase.ts",
-      "sha256": "c7d920a1e4db2c7a8dacd99ebe23423f64d4c6a42b2849d1996d2d0006091168"
+      "path": "sdk/ontology/actions/confirmTaxonomyScheme.ts",
+      "sha256": "fe97d109de893a193bcd82955a21974bb38e4ee06ef83cfc82d1618fbe226349"
     },
     {
-      "path": "sdk/ontology/actions/appendAuditEntry.ts",
-      "sha256": "c86aac479c3c693d6127cdea4f5abd9be9476147f5a602dbe05d28ec8a3e87f5"
+      "path": "sdk/ontology/actions/recordCrosswalkEdge.ts",
+      "sha256": "6d685286093d4590b17503dd85398dc84486d9a8f8e6db71c8010ed9efcc213a"
     },
     {
-      "path": "sdk/ontology/actions/proposeItineraryBooking.ts",
-      "sha256": "188737f0491c6b46aed3099dc7020b9fa57d6bb0f4b2cb64b53c211fef7475a5"
-    },
-    {
-      "path": "sdk/ontology/actions/reserveTravelSupply.ts",
-      "sha256": "6b1849be35ef4caefe4ade54f589b32b9bc8a7123003ac02acb54e60db190f6f"
-    },
-    {
-      "path": "sdk/ontology/actions/runGovernorCheck.ts",
-      "sha256": "f261ffece567f6bd8363c038862e719582832aea65a2fc6b7c9dacb43feece54"
-    },
-    {
-      "path": "sdk/ontology/actions/updateBookingStatus.ts",
-      "sha256": "c7eba77dac35d3db0c9c9318f202ed2176348174f4ea2713a7a451239c78a751"
+      "path": "sdk/ontology/actions/registerConceptNode.ts",
+      "sha256": "9b378324aa75a9034a0ac0d36e05cff98e038fea7bfef0ea6cb6bfb561d86a6f"
     },
     {
       "path": "sdk/ontology/agents.ts",
@@ -52,35 +40,35 @@
     },
     {
       "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
-      "sha256": "d3b1cc83d8e5969ce7b55e12d97657318114cca8a8d3235b980dd9603bf35564"
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
     },
     {
       "path": "sdk/ontology/objects.ts",
-      "sha256": "a611c7c14c47c37b859341943d3fd01fef65455112fb06a5d348427dcf936a65"
+      "sha256": "f738362f312e349f38b38b8cde48774af2e8b5b76961c32322d3af3266539767"
     },
     {
-      "path": "sdk/ontology/objects/AuditLedgerEntry.ts",
-      "sha256": "d1465537788987b746e86a8c6eafdc44ef31ecdca8e72a9022488859289a59c6"
+      "path": "sdk/ontology/objects/BunruiTaikeiScheme.ts",
+      "sha256": "ccdceb25d8df36303cf7f2a7eb181aede904f730b4382e9524453995b2d36e0b"
     },
     {
-      "path": "sdk/ontology/objects/BookingStatusRecord.ts",
-      "sha256": "5e15fb92c2ad43e9bb3f78b85a4c3d8de368e0b1ea0e5c111b55d3b1c76d2bc5"
+      "path": "sdk/ontology/objects/Isic791ConceptNode.ts",
+      "sha256": "1c10ff11187298c982316df060c1ef96cba6eda25df3789c6a8ba232f921a991"
     },
     {
-      "path": "sdk/ontology/objects/GovernorCheckResult.ts",
-      "sha256": "3c6372dc47ab638013d4b91ee857e798d7f935ce441542cfb9805841555734d5"
+      "path": "sdk/ontology/objects/Isic791CrosswalkEdge.ts",
+      "sha256": "bfb9faa2986c4eb97ebcfb7eb576cbf8d52660c32428a0aeb53680dfa15a345a"
     },
     {
-      "path": "sdk/ontology/objects/ItineraryBooking.ts",
-      "sha256": "4d796a05b09c3892f8df858c62bbaa84514694493b7a6cfffe6826c6fda22b80"
+      "path": "sdk/ontology/objects/Isic791Receipt.ts",
+      "sha256": "243d5ec5bd361848774640c260ce42b5614105bf522a533537b5f3ee538f8398"
     },
     {
-      "path": "sdk/ontology/objects/RolloutPhase.ts",
-      "sha256": "de0438339e31d83a5f4f8f59eb14a4a584fa7a7c50f72d6441e22f512b3ceda8"
+      "path": "sdk/ontology/objects/Isic791SchemeEntry.ts",
+      "sha256": "7ad2510d8dace5741d5a07c5ef8d502dcb67dee4f2325099562e3b9cc8641000"
     },
     {
-      "path": "sdk/ontology/objects/TravelSupplyCoordination.ts",
-      "sha256": "b64d4eed3804f2ca07228f63b31190fad607143790fc185db9ce2421b49a4448"
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "9844c6c6263caacb00e9ff9439c306d85f18e151b894eb15cc403b9001c84402"
     },
     {
       "path": "sdk/ontology/queries.ts",

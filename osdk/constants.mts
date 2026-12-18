@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isic-791" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-791-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.travelagencybookingcoordination" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isic791" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsic791" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Travel Agency Booking Coordination Ontology" as const;
-export const ONTOLOGY_SUMMARY = "ISIC Rev.5 Division 79.1 travel agency booking coordination ontology covering itinerary scheduling, booking status tracking, supply coordination, and audit-ledger governance." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/travel-agency-booking-coordination-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISIC-791 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISIC-791: TravelAgencyOps — ISIC 791 Travel Agency Booking Coordination Actor" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.SangyoKeizaiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isic791ToRepositoryAnchor",
+    "fromObject": "Isic791SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isic791ToCanonicalParent",
+    "fromObject": "Isic791SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 8 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isic-791-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,37 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "ItineraryBooking": "entityId",
-  "BookingStatusRecord": "entityId",
-  "TravelSupplyCoordination": "entityId",
-  "AuditLedgerEntry": "entityId",
-  "RolloutPhase": "entityId",
-  "GovernorCheckResult": "entityId"
+  "Isic791SchemeEntry": "schemeEntryId",
+  "Isic791ConceptNode": "conceptNodeId",
+  "Isic791CrosswalkEdge": "crosswalkEdgeId",
+  "Isic791Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "propose-itinerary-booking": {
-    "objectType": "ItineraryBooking",
-    "primaryKey": "entityId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isic791SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "update-booking-status": {
-    "objectType": "BookingStatusRecord",
-    "primaryKey": "entityId"
+  "register-concept-node": {
+    "objectType": "Isic791ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "reserve-travel-supply": {
-    "objectType": "TravelSupplyCoordination",
-    "primaryKey": "entityId"
-  },
-  "append-audit-entry": {
-    "objectType": "AuditLedgerEntry",
-    "primaryKey": "entityId"
-  },
-  "activate-rollout-phase": {
-    "objectType": "RolloutPhase",
-    "primaryKey": "entityId"
-  },
-  "run-governor-check": {
-    "objectType": "GovernorCheckResult",
-    "primaryKey": "entityId"
+  "record-crosswalk-edge": {
+    "objectType": "Isic791CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
